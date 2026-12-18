@@ -1,0 +1,5 @@
+# User-specific local skill configuration & profiles (never commit)
+*.local.json
+*.local.md
+skills/alfred/profiles/*.json
+!skills/alfred/profiles/*.example.json

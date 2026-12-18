@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "path": "~/my-domain-skills",
+      "exclude": [
+        "android-cli"
+      ]
+    },
+    {
+      "path": "~/repos/toybox-42/skills",
+      "include_only": [
+        "alfred"
+      ]
+    }
+  ]
+}

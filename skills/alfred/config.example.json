@@ -1,0 +1,77 @@
+{
+  "platform": "windows",
+  "antigravity": {
+    "skillsJson": "~/.gemini/config/skills.json",
+    "profilesDir": "./profiles",
+    "defaultProfile": "default",
+    "profiles": [
+      "default",
+      "minimal"
+    ],
+    "keepEmptyDirs": [
+      "~/.gemini/antigravity/skills",
+      "~/.gemini/skills"
+    ],
+    "pluginsDir": "~/.gemini/config/plugins",
+    "pluginOverlapExclusions": [
+      {
+        "skill": "android-cli",
+        "plugin": "android-cli-plugin",
+        "note": "Keep android-cli in your domain library for Android Studio, and exclude it in Antigravity profiles when android-cli-plugin is enabled."
+      }
+    ]
+  },
+  "androidStudio": {
+    "globalSkillsDir": "~/.android-studio/skills"
+  },
+  "globalAgentsSkillsDir": "~/.agents/skills",
+  "libraries": [
+    {
+      "name": "domain-skills",
+      "path": "~/my-domain-skills",
+      "kind": "library",
+      "discovery": "Loaded via Antigravity global skills.json profiles and linked into ~/.android-studio/skills/"
+    },
+    {
+      "name": "team-skills",
+      "path": "~/repos/team-skills/skills",
+      "kind": "repo",
+      "skills": [
+        "team-review",
+        "ticket-writer"
+      ],
+      "discovery": "Loaded via Antigravity profile include_only and project .agents/skills/ links for Android Studio"
+    },
+    {
+      "name": "toybox-42",
+      "path": "~/repos/toybox-42/skills",
+      "kind": "repo",
+      "skills": [
+        "alfred"
+      ],
+      "discovery": "Loaded via Antigravity global skills.json profiles and linked into ~/.agents/skills/"
+    }
+  ],
+  "projects": [
+    {
+      "name": "my-app",
+      "path": "~/workspace/my-app",
+      "agentsSkillsDir": "~/workspace/my-app/.agents/skills",
+      "gitExclude": true,
+      "linkedSkills": [
+        "team-review"
+      ],
+      "notes": "Ignore .agents/ in .git/info/exclude when keeping personal links out of shared repo config."
+    }
+  ],
+  "toolManagedLinks": [
+    {
+      "pattern": "my-tool*",
+      "locations": [
+        "~/.agents/skills",
+        "~/.gemini/config/skills"
+      ],
+      "note": "Tool-managed symlinks or junctions; leave untouched."
+    }
+  ]
+}
